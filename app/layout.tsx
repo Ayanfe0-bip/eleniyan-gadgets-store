@@ -1,32 +1,30 @@
+
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { CartProvider } from "@/components/cart-provider";
 
 export const metadata: Metadata = {
   title: {
-    default: "Eleniyan Gadgets Store | Premium Technology",
+    default: "Eleniyan Gadgets Store | Buy, Sell & Swap",
     template: "%s | Eleniyan Gadgets Store"
   },
   description:
-    "Discover premium smartphones, iPhones, MacBooks, iPads and accessories at Eleniyan Gadgets Store, Ibadan, Nigeria.",
+    "Discover premium iPhones, Android phones, MacBooks, iPads and accessories at Eleniyan Gadgets Store in Ibadan, Nigeria. Buy, sell and swap gadgets.",
   applicationName: "Eleniyan Gadgets Store",
   keywords: [
     "Eleniyan Gadgets Store",
-    "Gadgets in Ibadan",
-    "iPhones Nigeria",
+    "iPhones in Ibadan",
+    "Android phones Nigeria",
     "MacBooks Nigeria",
-    "Samsung phones",
-    "iPads",
-    "Premium electronics"
+    "iPad Nigeria",
+    "Buy sell swap gadgets",
+    "Phone accessories Ibadan"
   ],
   openGraph: {
     title: "Eleniyan Gadgets Store",
-    description:
-      "Technology. Elegance. Excellence. Discover premium gadgets in Ibadan.",
-    type: "website"
-  },
-  robots: {
-    index: true,
-    follow: true
+    description: "Premium gadgets. Buy, sell and swap.",
+    type: "website",
+    locale: "en_NG"
   }
 };
 
@@ -43,7 +41,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <CartProvider>
+          {children}
+        </CartProvider>
+      </body>
     </html>
   );
 }
