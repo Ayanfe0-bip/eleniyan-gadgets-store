@@ -2,6 +2,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CartProvider } from "@/components/cart-provider";
+import FloatingCart from "@/components/floating-cart";
 
 export const metadata: Metadata = {
   title: {
@@ -44,6 +45,7 @@ export default function RootLayout({
       <body>
         <CartProvider>
           {children}
+          <FloatingCart />
         </CartProvider>
       </body>
     </html>
