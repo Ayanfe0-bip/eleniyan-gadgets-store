@@ -5,6 +5,7 @@ import {
   ArrowLeft,
   ArrowRight,
   MessageCircle,
+  Search,
   ShoppingBag,
   X
 } from "lucide-react";
@@ -25,6 +26,7 @@ const categories: ProductCategory[] = [
 interface ShopPageProps {
   searchParams: Promise<{
     category?: string;
+    search?: string;
   }>;
 }
 
@@ -44,11 +46,18 @@ export default async function ShopPage({
     (category) => category === params.category
   );
 
+  const searchTerm = (params.search || "").trim().slice(0, 100);
+
   const products = await getProducts({
-    category: selectedCategory
+    category: selectedCategory,
+    search: searchTerm || undefined
   });
 
   const heading = selectedCategory || "All available gadgets";
+
+  const clearFiltersLink = selectedCategory
+    ? `/shop?category=${encodeURIComponent(selectedCategory)}`
+    : "/shop";
 
   return (
     <main className="min-h-screen bg-[#080808] text-white">
@@ -87,8 +96,8 @@ export default async function ShopPage({
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-7 text-white/60 md:text-lg">
-            Choose your preferred model, compare available conditions,
-            check prices and select the gadget that suits you.
+            Search for your preferred model, compare available
+            conditions, check prices and choose your gadget.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -116,37 +125,72 @@ export default async function ShopPage({
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-16 md:px-12 md:py-20">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <p className="mb-3 text-xs font-bold tracking-[0.3em] text-amber-400">
-              OUR COLLECTION
-            </p>
+        <div className="mb-10">
+          <p className="mb-3 text-xs font-bold tracking-[0.3em] text-amber-400">
+            OUR COLLECTION
+          </p>
 
-            <h2 className="text-3xl font-black md:text-4xl">
-              {heading}
-            </h2>
+          <h2 className="text-3xl font-black md:text-4xl">
+            {heading}
+          </h2>
 
-            <p className="mt-3 text-sm text-white/50">
-              Select a product to view its price, condition and specifications.
-            </p>
+          <p className="mt-3 text-sm text-white/50">
+            Find a model and compare its available conditions and specifications.
+          </p>
+        </div>
+
+        <form
+          action="/shop"
+          method="GET"
+          className="mb-8 flex flex-col gap-3 sm:flex-row"
+        >
+          {selectedCategory && (
+            <input
+              type="hidden"
+              name="category"
+              value={selectedCategory}
+            />
+          )}
+
+          <div className="flex flex-1 items-center gap-3 rounded-2xl border border-white/10 bg-[#111] px-5 py-4 transition focus-within:border-amber-400/60">
+            <Search className="h-5 w-5 flex-shrink-0 text-amber-400" />
+
+            <input
+              type="search"
+              name="search"
+              defaultValue={searchTerm}
+              placeholder="Search iPhone 6, iPhone 13 Pro Max, Samsung S24..."
+              className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/30"
+              aria-label="Search gadgets by name, brand or model"
+            />
           </div>
 
+          <button
+            type="submit"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-400 px-7 py-4 text-sm font-black text-black transition hover:bg-amber-300"
+          >
+            <Search className="h-4 w-4" />
+            Search gadgets
+          </button>
+        </form>
+
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-sm text-white/50">
             <ShoppingBag className="h-4 w-4 text-amber-400" />
             {products.length}{" "}
-            {products.length === 1 ? "listing" : "listings"}
+            {products.length === 1 ? "listing" : "listings"} found
           </div>
-        </div>
 
-        {selectedCategory && (
-          <Link
-            href="/shop"
-            className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs text-white/60 transition hover:border-amber-400 hover:text-amber-400"
-          >
-            <X className="h-3 w-3" />
-            Clear category filter
-          </Link>
-        )}
+          {(selectedCategory || searchTerm) && (
+            <Link
+              href={clearFiltersLink}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs text-white/60 transition hover:border-amber-400 hover:text-amber-400"
+            >
+              <X className="h-3 w-3" />
+              Clear search
+            </Link>
+          )}
+        </div>
 
         {products.length === 0 ? (
           <div className="rounded-3xl border border-white/10 bg-white/[0.03] px-6 py-20 text-center">
@@ -155,17 +199,18 @@ export default async function ShopPage({
             </div>
 
             <h3 className="text-2xl font-bold">
-              No listings available yet.
+              No matching listings found.
             </h3>
 
             <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-white/50">
-              We are updating this collection. Contact our team
-              to ask about the models and prices currently available.
+              {searchTerm
+                ? `We could not find an available listing matching "${searchTerm}". Try another model or contact our team.`
+                : "We are updating this collection. Contact our team to ask about models and prices currently available."}
             </p>
 
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                `Hello Eleniyan Gadgets Store, please show me the available ${selectedCategory || "gadgets"} and their prices.`
+                `Hello Eleniyan Gadgets Store, please show me the available ${searchTerm || selectedCategory || "gadgets"} and their prices.`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -271,4 +316,4 @@ export default async function ShopPage({
       </section>
     </main>
   );
-        }
+                  }
