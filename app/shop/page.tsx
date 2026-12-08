@@ -1,10 +1,32 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ShoppingBag, MessageCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  MessageCircle,
+  ShoppingBag,
+  X
+} from "lucide-react";
 import { getProducts } from "@/lib/products";
+import type { ProductCategory } from "@/types/product";
 
 const WHATSAPP_NUMBER = "2349168949315";
+
+const categories: ProductCategory[] = [
+  "iPhones",
+  "Android Phones",
+  "MacBooks",
+  "iPads",
+  "Phone Accessories",
+  "Other Gadgets"
+];
+
+interface ShopPageProps {
+  searchParams: Promise<{
+    category?: string;
+  }>;
+}
 
 const formatPrice = (price: number) =>
   new Intl.NumberFormat("en-NG", {
@@ -13,8 +35,20 @@ const formatPrice = (price: number) =>
     maximumFractionDigits: 0
   }).format(price);
 
-export default async function ShopPage() {
-  const products = await getProducts();
+export default async function ShopPage({
+  searchParams
+}: ShopPageProps) {
+  const params = await searchParams;
+
+  const selectedCategory = categories.find(
+    (category) => category === params.category
+  );
+
+  const products = await getProducts({
+    category: selectedCategory
+  });
+
+  const heading = selectedCategory || "All available gadgets";
 
   return (
     <main className="min-h-screen bg-[#080808] text-white">
@@ -23,11 +57,11 @@ export default async function ShopPage() {
 
         <div className="relative mx-auto max-w-7xl">
           <Link
-            href="/"
+            href="/products"
             className="mb-8 inline-flex items-center gap-2 text-sm text-amber-400 transition hover:text-amber-300"
           >
-            <ArrowRight className="h-4 w-4 rotate-180" />
-            Back to home
+            <ArrowLeft className="h-4 w-4" />
+            Back to collections
           </Link>
 
           <p className="mb-4 text-xs font-bold tracking-[0.4em] text-amber-400">
@@ -35,13 +69,26 @@ export default async function ShopPage() {
           </p>
 
           <h1 className="max-w-3xl text-4xl font-black leading-tight tracking-tight md:text-7xl">
-            Discover your
-            <span className="block text-amber-400">next gadget.</span>
+            {selectedCategory ? (
+              <>
+                Explore
+                <span className="block text-amber-400">
+                  {selectedCategory}.
+                </span>
+              </>
+            ) : (
+              <>
+                Discover your
+                <span className="block text-amber-400">
+                  next gadget.
+                </span>
+              </>
+            )}
           </h1>
 
           <p className="mt-6 max-w-xl text-base leading-7 text-white/60 md:text-lg">
-            Explore premium smartphones, laptops, accessories and
-            everyday technology. Buy, sell or swap with us.
+            Choose your preferred model, compare available conditions,
+            check prices and select the gadget that suits you.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -61,7 +108,7 @@ export default async function ShopPage() {
               href="/products"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 px-6 py-3 text-sm font-semibold transition hover:border-amber-400 hover:text-amber-400"
             >
-              Explore categories
+              All categories
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -76,19 +123,30 @@ export default async function ShopPage() {
             </p>
 
             <h2 className="text-3xl font-black md:text-4xl">
-              Available gadgets
+              {heading}
             </h2>
 
             <p className="mt-3 text-sm text-white/50">
-              Browse products currently listed by our store.
+              Select a product to view its price, condition and specifications.
             </p>
           </div>
 
           <div className="flex items-center gap-2 text-sm text-white/50">
             <ShoppingBag className="h-4 w-4 text-amber-400" />
-            {products.length} {products.length === 1 ? "product" : "products"}
+            {products.length}{" "}
+            {products.length === 1 ? "listing" : "listings"}
           </div>
         </div>
+
+        {selectedCategory && (
+          <Link
+            href="/shop"
+            className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-xs text-white/60 transition hover:border-amber-400 hover:text-amber-400"
+          >
+            <X className="h-3 w-3" />
+            Clear category filter
+          </Link>
+        )}
 
         {products.length === 0 ? (
           <div className="rounded-3xl border border-white/10 bg-white/[0.03] px-6 py-20 text-center">
@@ -97,24 +155,23 @@ export default async function ShopPage() {
             </div>
 
             <h3 className="text-2xl font-bold">
-              Our collection is being prepared.
+              No listings available yet.
             </h3>
 
             <p className="mx-auto mt-4 max-w-md text-sm leading-7 text-white/50">
-              New gadgets will appear here as soon as they are
-              added to our store. Contact us if you are looking
-              for a particular device.
+              We are updating this collection. Contact our team
+              to ask about the models and prices currently available.
             </p>
 
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                "Hello, I would like to ask about available gadgets."
+                `Hello Eleniyan Gadgets Store, please show me the available ${selectedCategory || "gadgets"} and their prices.`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-flex items-center gap-2 rounded-full bg-amber-400 px-7 py-3 font-bold text-black transition hover:bg-amber-300"
             >
-              Ask about a gadget
+              Ask about availability
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
@@ -168,7 +225,7 @@ export default async function ShopPage() {
                     </h3>
 
                     <p className="mt-2 text-xs text-white/40">
-                      {product.condition} · {product.brand}
+                      {product.model} · {product.condition}
                     </p>
 
                     <div className="mt-5 flex items-center justify-between gap-3">
@@ -214,4 +271,4 @@ export default async function ShopPage() {
       </section>
     </main>
   );
-}
+        }
