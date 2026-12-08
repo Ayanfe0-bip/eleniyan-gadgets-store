@@ -1,3 +1,4 @@
+
 import {
   ArrowDown,
   ArrowRight,
@@ -5,14 +6,13 @@ import {
   Headphones,
   Laptop,
   Menu,
-  Search,
   ShieldCheck,
-  ShoppingBag,
   Smartphone,
   Tablet,
   Truck,
   Zap
 } from "lucide-react";
+import CartLink from "@/components/cart-link";
 
 const categories = [
   {
@@ -98,13 +98,8 @@ export default function Home() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-4">
-            <button
-              aria-label="Search"
-              className="hidden text-white/80 transition hover:text-[#e8ce91] sm:block"
-            >
-              <Search size={19} strokeWidth={1.5} />
-            </button>
+          <div className="flex items-center gap-3">
+            <CartLink />
 
             <a
               href="#contact"
@@ -232,7 +227,7 @@ export default function Home() {
 
             return (
               <a
-                href="#contact"
+                href="/products"
                 key={category.name}
                 className="group relative min-h-[340px] overflow-hidden border border-white/10 bg-[#111] sm:min-h-[430px]"
               >
@@ -356,8 +351,9 @@ export default function Home() {
             </h3>
             <div className="mt-5 flex flex-col gap-4 text-xs text-white/55">
               <a href="#home" className="hover:text-white">Home</a>
-              <a href="#categories" className="hover:text-white">Collections</a>
+              <a href="/products" className="hover:text-white">Collections</a>
               <a href="#about" className="hover:text-white">About us</a>
+              <a href="/shop" className="hover:text-white">Shop all gadgets</a>
             </div>
           </div>
 
