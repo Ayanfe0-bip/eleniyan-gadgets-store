@@ -11,8 +11,7 @@ import {
   Watch,
   RefreshCw,
   ShoppingBag,
-  Handshake,
-  Search
+  Handshake
 } from "lucide-react";
 
 const categories = [
@@ -74,7 +73,8 @@ const services = [
       "Browse our gadget collections, ask about available models and place your order.",
     icon: ShoppingBag,
     action: "Enquire about buying",
-    message: "Hello Eleniyan Gadgets Store, I want to buy a gadget. Please show me your available products and prices."
+    message:
+      "Hello Eleniyan Gadgets Store, I want to buy a gadget. Please show me your available products and prices."
   },
   {
     title: "SELL YOUR GADGET",
@@ -83,7 +83,8 @@ const services = [
       "Have a phone, laptop or tablet to sell? Send us its details and photographs for assessment.",
     icon: Handshake,
     action: "Enquire about selling",
-    message: "Hello Eleniyan Gadgets Store, I want to sell my gadget. Please tell me how to submit its details for assessment."
+    message:
+      "Hello Eleniyan Gadgets Store, I want to sell my gadget. Please tell me how to submit its details for assessment."
   },
   {
     title: "SWAP YOUR GADGET",
@@ -92,7 +93,8 @@ const services = [
       "Exchange your current device for another gadget. Any additional payment will be discussed after assessment.",
     icon: RefreshCw,
     action: "Enquire about swapping",
-    message: "Hello Eleniyan Gadgets Store, I want to swap my gadget. Please explain your swap process."
+    message:
+      "Hello Eleniyan Gadgets Store, I want to swap my gadget. Please explain your swap process."
   }
 ];
 
@@ -194,8 +196,8 @@ export default function ProductsPage() {
             Explore our categories<span className="gold-text">.</span>
           </h2>
           <p className="mt-4 max-w-xl text-sm leading-7 text-white/45">
-            Browse our departments and contact us for current models, prices
-            and availability.
+            Choose a department to explore its available models, conditions
+            and prices.
           </p>
         </div>
 
@@ -204,9 +206,10 @@ export default function ProductsPage() {
             const Icon = category.icon;
 
             return (
-              <article
+              <Link
                 key={category.number}
-                className="group overflow-hidden border border-white/10 bg-[#10100f] transition duration-500 hover:border-[#c9a45c]/50"
+                href={`/shop?category=${encodeURIComponent(category.name)}`}
+                className="group block overflow-hidden border border-white/10 bg-[#10100f] transition duration-500 hover:-translate-y-1 hover:border-[#c9a45c]/50"
               >
                 <div className="relative h-[260px] overflow-hidden bg-[#171715]">
                   <Image
@@ -229,22 +232,20 @@ export default function ProductsPage() {
                 </div>
 
                 <div className="p-6">
-                  <h3 className="text-xl font-semibold">{category.name}</h3>
+                  <h3 className="text-xl font-semibold transition group-hover:text-[#e8ce91]">
+                    {category.name}
+                  </h3>
+
                   <p className="mt-3 min-h-[48px] text-xs leading-6 text-white/45">
                     {category.description}
                   </p>
 
-                  <a
-                    href={whatsappLink(`Hello Eleniyan Gadgets Store, please show me your available ${category.name} and their prices.`)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-6 flex items-center justify-between border-t border-white/10 pt-5 text-[10px] font-bold tracking-[0.14em] text-[#e8ce91]"
-                  >
-                    ASK ABOUT PRODUCTS
+                  <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5 text-[10px] font-bold tracking-[0.14em] text-[#e8ce91]">
+                    EXPLORE PRODUCTS
                     <ArrowUpRight size={16} />
-                  </a>
+                  </div>
                 </div>
-              </article>
+              </Link>
             );
           })}
         </div>
