@@ -10,6 +10,7 @@ import {
   Truck
 } from "lucide-react";
 import { getProductBySlug } from "@/lib/products";
+import AddToCartButton from "@/components/add-to-cart-button";
 
 const WHATSAPP_NUMBER = "2349168949315";
 
@@ -193,15 +194,19 @@ export default async function ProductDetailsPage({
               </p>
             </div>
 
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-9 flex w-full items-center justify-center gap-3 rounded-full bg-amber-400 px-7 py-4 font-black text-black transition hover:bg-amber-300"
-            >
-              <MessageCircle className="h-5 w-5" />
-              Enquire / Order on WhatsApp
-            </a>
+            <div className="mt-9 space-y-3">
+              <AddToCartButton product={product} />
+
+              <a
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex w-full items-center justify-center gap-3 rounded-full border border-amber-400 px-7 py-4 font-bold text-amber-400 transition hover:bg-amber-400 hover:text-black"
+              >
+                <MessageCircle className="h-5 w-5" />
+                Enquire on WhatsApp
+              </a>
+            </div>
 
             <div className="mt-5 grid grid-cols-2 gap-4">
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-4">
@@ -262,4 +267,4 @@ export default async function ProductDetailsPage({
       </footer>
     </main>
   );
-}
+                }
